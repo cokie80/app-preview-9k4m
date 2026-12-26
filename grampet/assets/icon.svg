@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="GramPet icon">
+  <rect width="512" height="512" rx="112" fill="#2E6F40"/>
+  <rect x="36" y="36" width="440" height="440" rx="88" fill="#FAF7F2"/>
+  <!-- Precision Scale Base -->
+  <rect x="116" y="308" width="280" height="96" rx="28" fill="#2E6F40"/>
+  <rect x="166" y="334" width="180" height="44" rx="12" fill="#FAF7F2"/>
+  <circle cx="256" cy="356" r="14" fill="#C85A32"/>
+  <!-- Scale Stem -->
+  <rect x="234" y="276" width="44" height="36" fill="#235531"/>
+  <!-- Pet Bowl -->
+  <path d="M96 206 C96 266 156 286 256 286 C356 286 416 266 416 206 Z" fill="#C85A32"/>
+  <ellipse cx="256" cy="206" rx="160" ry="26" fill="#E7E2DA"/>
+  <!-- Kibble Granules -->
+  <circle cx="204" cy="198" r="16" fill="#57534E"/>
+  <circle cx="242" cy="186" r="18" fill="#1F1D1A"/>
+  <circle cx="282" cy="192" r="17" fill="#57534E"/>
+  <circle cx="314" cy="204" r="14" fill="#1F1D1A"/>
+  <circle cx="256" cy="206" r="15" fill="#78716C"/>
+  <!-- Leaf Accent -->
+  <path d="M256 98 C294 98 320 124 316 156 C284 158 258 134 256 98 Z" fill="#2E6F40"/>
+</svg>

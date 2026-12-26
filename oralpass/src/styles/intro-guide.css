@@ -1,0 +1,175 @@
+/* 구술패스 브랜드 시작 화면(Splash) · 사용법 매뉴얼 · 간편 더보기 UI */
+.brand-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: radial-gradient(circle at 50% 24%, #1E3A8A 0%, #0F172A 72%);
+  color: #F8FAFC;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 18px;
+  transition: opacity 0.32s ease, visibility 0.32s ease;
+}
+.brand-splash.is-leaving {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.brand-splash[hidden] { display: none; }
+
+.splash-card {
+  width: 100%;
+  max-width: 390px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 13px;
+}
+.splash-logo-ring {
+  width: 88px;
+  height: 88px;
+  border-radius: 24px;
+  padding: 4px;
+  background: linear-gradient(135deg, #60A5FA 0%, #3B82F6 55%, #FB7185 100%);
+  box-shadow: 0 14px 34px rgba(37, 99, 235, 0.38);
+}
+.splash-logo-img {
+  width: 100%;
+  height: 100%;
+  border-radius: 20px;
+  object-fit: cover;
+  display: block;
+  background: #0F172A;
+}
+.splash-badge {
+  display: inline-block;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: rgba(59, 130, 246, 0.2);
+  border: 1px solid rgba(147, 197, 253, 0.45);
+  color: #BFDBFE;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+.splash-title {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  color: #FFFFFF;
+}
+.splash-desc {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: #CBD5E1;
+  word-break: keep-all;
+}
+.splash-steps {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 14px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: left;
+}
+.splash-step-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 0.81rem;
+  color: #E2E8F0;
+  font-weight: 600;
+}
+.splash-step-num {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #3B82F6;
+  color: #FFFFFF;
+  font-size: 0.75rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.splash-progress {
+  width: 140px;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  overflow: hidden;
+}
+.splash-progress-bar {
+  height: 100%;
+  width: 100%;
+  background: #60A5FA;
+  transform-origin: left center;
+  animation: gusulSplashLoad 0.85s ease-out forwards;
+}
+@keyframes gusulSplashLoad {
+  from { transform: scaleX(0.08); }
+  to { transform: scaleX(1); }
+}
+.splash-actions { width: 100%; display: flex; flex-direction: column; gap: 8px; }
+.btn-splash-start {
+  width: 100%; min-height: 48px; border-radius: 12px; border: 0;
+  background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
+  color: #FFFFFF; font: inherit; font-size: 0.96rem; font-weight: 800;
+  cursor: pointer; box-shadow: 0 8px 20px rgba(37, 99, 235, 0.35);
+}
+.btn-splash-guide {
+  width: 100%; min-height: 42px; border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.24); background: rgba(255, 255, 255, 0.07);
+  color: #E2E8F0; font: inherit; font-size: 0.84rem; font-weight: 600; cursor: pointer;
+}
+
+.btn-header-guide {
+  min-height: 36px;
+  padding: 5px 9px;
+  border-radius: 999px;
+  border: 1px solid #475569;
+  background: #1E293B;
+  color: #BFDBFE;
+  font: inherit;
+  font-size: 0.73rem;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.quick-howto-strip {
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: var(--brand-soft);
+  border: 1px solid #BFDBFE;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.8rem;
+  color: var(--brand-primary);
+  font-weight: 700;
+}
+
+.guide-step-list { display: flex; flex-direction: column; gap: 10px; }
+.guide-step-card {
+  padding: 11px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+}
+.guide-step-badge {
+  display: inline-block; padding: 2px 8px; border-radius: 999px;
+  background: var(--brand-soft); color: var(--brand-primary);
+  font-size: 0.72rem; font-weight: 800; margin-bottom: 4px;
+}
+.guide-step-card strong { display: block; font-size: 0.89rem; color: var(--text-primary); }
+.guide-step-card p { margin: 4px 0 0; font-size: 0.81rem; line-height: 1.52; color: var(--text-secondary); word-break: keep-all; }

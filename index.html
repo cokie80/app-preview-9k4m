@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#0F172A" />
+  <title>신규 출시 앱 4종 사전 테스트 | 지인 전용 체험 허브</title>
+  <link rel="stylesheet" href="./hub.css" />
+</head>
+<body>
+  <div id="kakao-inapp-banner" class="kakao-banner" role="region" aria-label="외부 브라우저 열기 안내" hidden>
+    <div class="kakao-banner-inner">
+      <div class="kakao-banner-copy">
+        <span class="kakao-badge">안내</span>
+        <p id="kakao-banner-text" class="kakao-text">
+          카카오톡 안에서는 홈 화면 추가나 음성 녹음이 제한될 수 있습니다.
+          <strong class="kakao-ios-guide">아이폰은 우측 하단 공유·메뉴 버튼을 눌러 ‘Safari로 열기’를 이용해 주세요.</strong>
+        </p>
+      </div>
+      <div class="kakao-banner-actions">
+        <button type="button" id="btn-kakao-external" class="btn-kakao-open" hidden>
+          크롬·외부 브라우저로 바로 열기
+        </button>
+        <button type="button" id="btn-kakao-close" class="btn-kakao-close" aria-label="안내 배너 닫기">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="hub-shell">
+    <header class="hub-hero">
+      <div class="hero-badge">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+          <path d="m9 12 2 2 4-4"></path>
+        </svg>
+        <span>지인 전용 사전 체험판 · 모든 기능 무료 개방</span>
+      </div>
+
+      <h1 class="hero-title">신규 출시 앱 4종 사전 테스트</h1>
+
+      <p class="hero-desc">
+        별도 앱스토어 설치 없이 바로 눌러서 써보실 수 있습니다.
+        각 앱 맨 위의 <strong>[무료 ↔ PRO 체험 스위치]</strong>를 누르면 유료 구독 기능까지 결제 없이 모두 열립니다.
+      </p>
+
+      <div class="hero-actions">
+        <button type="button" id="btn-share-hub" class="btn btn-primary">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="18" cy="5" r="3"></circle>
+            <circle cx="6" cy="12" r="3"></circle>
+            <circle cx="18" cy="19" r="3"></circle>
+            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+          </svg>
+          <span>통합 테스트 주소 공유·복사</span>
+        </button>
+
+        <a href="#install-guide" class="btn btn-outline">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+            <line x1="12" y1="18" x2="12.01" y2="18"></line>
+          </svg>
+          <span>바탕화면에 진짜 앱처럼 설치하는 법 ↓</span>
+        </a>
+      </div>
+    </header>
+
+    <main>
+      <section class="apps-section" aria-labelledby="apps-heading">
+        <div class="section-head">
+          <h2 id="apps-heading" class="section-title">체험하실 앱을 선택하세요</h2>
+          <p class="section-sub">누르시면 바로 실행되며, 앱 상단 바에서 언제든 목록으로 돌아올 수 있습니다.</p>
+        </div>
+
+        <div class="app-grid">
+          <!-- 0. 인생구도 (신규 카메라 앱) -->
+          <article class="app-card">
+            <div class="app-card-top">
+              <img
+                class="app-icon"
+                src="./insaeng/assets/icon-192.png"
+                alt="인생구도 앱 아이콘"
+                width="56"
+                height="56"
+                loading="eager"
+              />
+              <div class="app-meta">
+                <span class="app-tag app-tag-emerald">NEW · 아이폰 감성 구도 카메라</span>
+                <h3 class="app-name">인생구도</h3>
+              </div>
+            </div>
+
+            <p class="app-intro">
+              초록 포커스 과녁만 맞추면 구도 끝! 실시간 밝기·배율·초점 자동 코칭과 아이폰 기종별 색감 사진·동영상 카메라
+            </p>
+
+            <ul class="app-points">
+              <li>
+                <svg class="point-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+                <span>프로 광학 포커스 과녁(◎) &amp; 밝기(EV)·줌·초점 자동 세팅</span>
+              </li>
+              <li>
+                <svg class="point-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+                <span>iPhone 6s · XS · 16 Pro 등 20종 색감 사진 &amp; 동영상(릴스) 촬영</span>
+              </li>
+              <li class="is-pro-point">
+                <svg class="point-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                </svg>
+                <span>PRO: 24종 전체 구도 · 20종 아이폰/필름 필터 · 내 사진 윤곽선 추출</span>
+              </li>
+            </ul>
+
+            <div class="app-actions">
+              <a href="./insaeng/" class="btn btn-launch">
+                <span>인생구도 카메라 바로 켜기</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </a>
+              <div class="app-share-row">
+                <button
+                  type="button"
+                  class="btn btn-subtle"
+                  data-copy-path="./insaeng/"
+                  data-share-title="인생구도 카메라 사전 체험"
+                >
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                  <span>링크 복사</span>
+                </button>
+                <button
+                  type="button"
+                  class="btn btn-subtle"
+                  data-share-path="./insaeng/"
+                  data-share-title="인생구도 카메라 사전 체험"
+                >
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path>
+                    <polyline points="16 6 12 2 8 6"></polyline>
+                    <line x1="12" y1="2" x2="12" y2="15"></line>
+                  </svg>
+                  <span>이 앱 공유</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 1. 남는배달 -->
+          <article class="app-card">
+            <div class="app-card-top">
+              <img
+                class="app-icon"
+                src="./namneun/assets/icon-192.png"
+                alt="남는배달 앱 아이콘"
+                width="56"
+                height="56"
+                loading="eager"
+              />
+              <div class="app-meta">
+                <span class="app-tag app-tag-navy">외식·카페 사장님용</span>
+                <h3 class="app-name">남는배달</h3>
+              </div>
+            </div>
+
+            <p class="app-intro">
+              배달앱 4사 수수료·배달비를 다 빼고 내 통장에 진짜 남는 판매가를 3초 만에 역산하는 마진·세무 장부
+            </p>
+
+            <ul class="app-points">
+              <li>
+                <svg class="point-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+                <span>배민·쿠팡·요기요·땡겨요 동시 비교</span>
+              </li>
+              <li>
+                <svg class="point-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+                <span>포장용기 실비 조합기 &amp; 하루 본전 주문 수</span>
+              </li>
+              <li class="is-pro-point">
+                <svg class="point-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                </svg>
+                <span>PRO: 무제한 메뉴판 · 원가 인상 시뮬레이터 · 엑셀 저장</span>
+              </li>
+            </ul>
+
+            <div class="app-actions">
+              <a href="./namneun/" class="btn btn-launch">
+                <span>남는배달 바로 실행하기</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </a>
+              <div class="app-share-row">
+                <button
+                  type="button"
+                  class="btn btn-subtle"
+                  data-copy-path="./namneun/"
+                  data-share-title="남는배달 사전 체험"
+                >
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                  <span>링크 복사</span>
+                </button>
+                <button
+                  type="button"
+                  class="btn btn-subtle"
+                  data-share-path="./namneun/"
+                  data-share-title="남는배달 사전 체험"
+                >
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path>
+                    <polyline points="16 6 12 2 8 6"></polyline>
+                    <line x1="12" y1="2" x2="12" y2="15"></line>
+                  </svg>
+                  <span>이 앱 공유</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 2. 그램펫 GramPet -->
+          <article class="app-card">
+            <div class="app-card-top">
+              <img
+                class="app-icon"
+                src="./grampet/assets/icon-192.png"
+                alt="그램펫 앱 아이콘"
+                width="56"
+                height="56"
+                loading="eager"
+              />
+              <div class="app-meta">
+                <span class="app-tag app-tag-emerald">강아지·고양이 보호자용 (한·영·일 지원)</span>
+                <h3 class="app-name">그램펫 <span class="app-name-sub">GramPet</span></h3>
+              </div>
+            </div>
+
+            <p class="app-intro">
+              오늘 먹인 간식 칼로리만큼 다음 끼니 사료 그램(g)을 똑똑하게 덜어주는 반려동물 급여·안전 백과
+            </p>
+
+            <ul class="app-points">
+              <li>
+                <svg class="point-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+                <span>간식 차감 사료량 자동 계산</span>
+              </li>
+              <li>
+                <svg class="point-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+                <span>위험·안전 음식 백과 36종 &amp; BCS 체형 진단</span>
+              </li>
+              <li class="is-pro-point">
+                <svg class="point-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                </svg>
+                <span>PRO: 다둥이 무제한 등록 · 사료 산패 D-Day · 체중 그래프</span>
+              </li>
+            </ul>
+
+            <div class="app-actions">
+              <a href="./grampet/" class="btn btn-launch">
+                <span>그램펫 바로 실행하기</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </a>
+              <div class="app-share-row">
+                <button
+                  type="button"
+                  class="btn btn-subtle"
+                  data-copy-path="./grampet/"
+                  data-share-title="그램펫 사전 체험"
+                >
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                  <span>링크 복사</span>
+                </button>
+                <button
+                  type="button"
+                  class="btn btn-subtle"
+                  data-share-path="./grampet/"
+                  data-share-title="그램펫 사전 체험"
+                >
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path>
+                    <polyline points="16 6 12 2 8 6"></polyline>
+                    <line x1="12" y1="2" x2="12" y2="15"></line>
+                  </svg>
+                  <span>이 앱 공유</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 3. 구술패스 -->
+          <article class="app-card">
+            <div class="app-card-top">
+              <img
+                class="app-icon"
+                src="./oralpass/assets/icon-192.png"
+                alt="구술패스 앱 아이콘"
+                width="56"
+                height="56"
+                loading="eager"
+              />
+              <div class="app-meta">
+                <span class="app-tag app-tag-slate">생체 2급·필라테스 수험생용</span>
+                <h3 class="app-name">구술패스</h3>
+              </div>
+            </div>
+
+            <p class="app-intro">
+              실제 시험장처럼 면접관 음성과 45초 타이머·내 답변 녹음으로 실전 말하기를 훈련하는 구술 면접관
+            </p>
+
+            <ul class="app-points">
+              <li>
+                <svg class="point-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+                <span>45초 실전 음성 면접 &amp; 내 목소리 녹음 점검</span>
+              </li>
+              <li>
+                <svg class="point-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+                <span>엄선 기출 48문항 · 인체 해부학 45종 도감 · 퀴즈</span>
+              </li>
+              <li class="is-pro-point">
+                <svg class="point-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                </svg>
+                <span>PRO: 심화 48문항 전체 해금 · 무제한 모의면접 · 연속 오디오북</span>
+              </li>
+            </ul>
+
+            <div class="app-actions">
+              <a href="./oralpass/" class="btn btn-launch">
+                <span>구술패스 바로 실행하기</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </a>
+              <div class="app-share-row">
+                <button
+                  type="button"
+                  class="btn btn-subtle"
+                  data-copy-path="./oralpass/"
+                  data-share-title="구술패스 사전 체험"
+                >
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                  <span>링크 복사</span>
+                </button>
+                <button
+                  type="button"
+                  class="btn btn-subtle"
+                  data-share-path="./oralpass/"
+                  data-share-title="구술패스 사전 체험"
+                >
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path>
+                    <polyline points="16 6 12 2 8 6"></polyline>
+                    <line x1="12" y1="2" x2="12" y2="15"></line>
+                  </svg>
+                  <span>이 앱 공유</span>
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 바탕화면 설치 안내 -->
+      <section id="install-guide" class="guide-section" aria-labelledby="guide-heading">
+        <div class="guide-card">
+          <div class="guide-head">
+            <div class="guide-title-row">
+              <svg class="guide-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <h2 id="guide-heading" class="section-title">진짜 앱처럼 휴대폰 바탕화면에 깔아서 쓰는 법 - 10초 완성</h2>
+            </div>
+            <p class="section-sub">사용하시는 휴대폰 종류를 누르시면 단계별 방법이 보입니다.</p>
+          </div>
+
+          <div class="guide-tabs" role="tablist" aria-label="휴대폰 기종 선택">
+            <button
+              type="button"
+              id="tab-ios"
+              class="guide-tab"
+              role="tab"
+              aria-selected="true"
+              aria-controls="panel-ios"
+            >
+              아이폰 (Safari)
+            </button>
+            <button
+              type="button"
+              id="tab-android"
+              class="guide-tab"
+              role="tab"
+              aria-selected="false"
+              aria-controls="panel-android"
+              tabindex="-1"
+            >
+              갤럭시 (Chrome · 삼성인터넷)
+            </button>
+          </div>
+
+          <div id="panel-ios" class="guide-panel" role="tabpanel" aria-labelledby="tab-ios">
+            <ol class="guide-steps">
+              <li>
+                <span class="step-num">1</span>
+                <p>
+                  카카오톡 안에서 열었다면 먼저 우측 하단 공유 버튼을 눌러 <strong>Safari로 열기</strong>를 눌러주세요.
+                  (원하시는 앱 화면에 먼저 들어간 뒤 추가하면 그 앱 아이콘으로 바로 깔립니다!)
+                </p>
+              </li>
+              <li>
+                <span class="step-num">2</span>
+                <p>
+                  Safari 하단 가운데 <strong>공유 아이콘(네모 위 화살표)</strong>을 누릅니다.
+                </p>
+              </li>
+              <li>
+                <span class="step-num">3</span>
+                <p>
+                  메뉴를 살짝 올려 <strong>'홈 화면에 추가'</strong> → 우측 상단 <strong>'추가'</strong>를 누르면 바탕화면에 정식 아이콘이 생성됩니다.
+                </p>
+              </li>
+            </ol>
+          </div>
+
+          <div id="panel-android" class="guide-panel" role="tabpanel" aria-labelledby="tab-android" hidden>
+            <ol class="guide-steps">
+              <li>
+                <span class="step-num">1</span>
+                <p>
+                  원하시는 앱 화면에 들어간 뒤(카톡 인앱이라면 우측 하단 점 3개 → <strong>다른 브라우저로 열기</strong>),
+                  우측 상단 <strong>메뉴(점 3개 ⋮ 또는 줄 3개 ☰)</strong>를 누릅니다.
+                </p>
+              </li>
+              <li>
+                <span class="step-num">2</span>
+                <p>
+                  <strong>'홈 화면에 추가'</strong> 또는 <strong>'앱 설치(현재 페이지 추가)'</strong>를 누릅니다.
+                </p>
+              </li>
+              <li>
+                <span class="step-num">3</span>
+                <p>
+                  <strong>'설치 / 추가'</strong>를 누르면 일반 스토어 앱처럼 바탕화면 아이콘과 전체 화면으로 실행됩니다.
+                </p>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- 피드백 안내 -->
+      <section class="feedback-section" aria-label="피드백 안내">
+        <div class="feedback-card">
+          <div class="feedback-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+            </svg>
+          </div>
+          <p class="feedback-text">
+            써보시면서 불편한 점, 글씨가 작거나 헷갈리는 부분, 추가되면 좋겠는 기능을 카톡으로 편하게 알려주시면 정식 출시에 적극 반영하겠습니다. 감사합니다!
+          </p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="hub-toast" class="hub-toast" role="status" aria-live="polite" hidden></div>
+
+  <script type="module" src="./hub.mjs"></script>
+</body>
+</html>

@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0F172A" />
+  <meta name="description" content="생체 2급 보디빌딩·필라테스 지도자 실전 구술 면접관 &amp; 해부학 45종 인체 도감·실기 요약집" />
+  <title>구술패스 v2.0 - 생체 2급·필라테스 실전 구술 면접관</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./assets/icon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png" />
+  <link rel="stylesheet" href="./src/styles/tokens.css" />
+  <link rel="stylesheet" href="./src/styles/app.css" />
+  <link rel="stylesheet" href="./src/styles/components.css" />
+  <link rel="stylesheet" href="./src/styles/panels.css" />
+  <link rel="stylesheet" href="./src/styles/intro-guide.css" />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="stylesheet" href="./beta-bar.css" />
+</head>
+<body>
+  <div id="brand-splash" class="brand-splash" role="region" aria-label="구술패스 시작 화면">
+    <div class="splash-card">
+      <div class="splash-logo-ring">
+        <img src="./assets/icon-512.png" onerror="this.src='./assets/icon-192.png'" alt="구술패스 로고" class="splash-logo-img" />
+      </div>
+      <span class="splash-badge">생체 2급 · 필라테스 실전 구술 면접관</span>
+      <h2 class="splash-title">구술패스</h2>
+      <p class="splash-desc">머릿속으로만 알던 답변을 45초 안에<br />막힘없이 말할 수 있게 만들어 드립니다</p>
+
+      <div id="splash-return-progress" class="splash-progress" aria-hidden="true" hidden>
+        <div class="splash-progress-bar"></div>
+      </div>
+
+      <div id="splash-first-visit-box" style="width:100%; display:flex; flex-direction:column; gap:11px;">
+        <div class="splash-steps">
+          <div class="splash-step-row"><span class="splash-step-num">1</span><span>45초 타이머 · 면접관 음성 · 내 답변 녹음 훈련</span></div>
+          <div class="splash-step-row"><span class="splash-step-num">2</span><span>엄선 기출 48문항 30초 모범답변 &amp; 감점 팁 암기</span></div>
+          <div class="splash-step-row"><span class="splash-step-num">3</span><span>인체 해부학 45종 도감 · 퀴즈 · 실기 대기실 요약집</span></div>
+        </div>
+        <div class="splash-actions">
+          <button type="button" id="btn-splash-start" class="btn-splash-start">바로 시작하기</button>
+          <button type="button" id="btn-splash-guide" class="btn-splash-guide">30초 쉬운 사용법 먼저 보기</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="app-shell">
+    <div id="beta-kakaotalk-tip"></div>
+    <div id="beta-test-ribbon" class="beta-ribbon" role="region" aria-label="지인 테스트 컨트롤 바"></div>
+    <header class="app-header">
+      <div class="brand-wrap">
+        <img src="./assets/icon-192.png" alt="" class="brand-logo" width="32" height="32" />
+        <div class="brand-text">
+          <h1 class="brand-title">구술패스</h1>
+          <span class="brand-sub">생체 2급 · 필라테스 면접관</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button type="button" id="btn-header-guide" class="btn-header-guide" aria-label="사용 설명서 열기">? 사용법</button>
+        <button type="button" id="header-status-pill" class="status-pill" aria-label="이용권 및 PRO 안내 열기">
+          PRO 업그레이드
+        </button>
+      </div>
+    </header>
+
+    <nav class="tab-nav" role="tablist" aria-label="구술패스 주요 메뉴">
+      <button type="button" id="tab-btn-oral" class="tab-btn" role="tab" data-tab="oral" aria-selected="true" aria-controls="app-main">
+        <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+          <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+          <line x1="12" y1="19" x2="12" y2="22"/>
+        </svg>
+        <span class="tab-label">실전 구술</span>
+      </button>
+      <button type="button" id="tab-btn-anatomy" class="tab-btn" role="tab" data-tab="anatomy" aria-selected="false" aria-controls="app-main">
+        <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="5" r="2.5"/>
+          <path d="M7 10.5h10l-1.5 5.5v6h-2.5v-5h-2v5H8.5v-6L7 10.5Z"/>
+        </svg>
+        <span class="tab-label">해부학</span>
+      </button>
+      <button type="button" id="tab-btn-quiz" class="tab-btn" role="tab" data-tab="quiz" aria-selected="false" aria-controls="app-main">
+        <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+        </svg>
+        <span class="tab-label">퀴즈</span>
+      </button>
+      <button type="button" id="tab-btn-reference" class="tab-btn" role="tab" data-tab="reference" aria-selected="false" aria-controls="app-main">
+        <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="5" y="3" width="14" height="18" rx="2"/>
+          <line x1="9" y1="8" x2="15" y2="8"/>
+          <line x1="9" y1="12" x2="15" y2="12"/>
+          <line x1="9" y1="16" x2="13" y2="16"/>
+        </svg>
+        <span class="tab-label">요약집</span>
+      </button>
+      <button type="button" id="tab-btn-stats" class="tab-btn" role="tab" data-tab="stats" aria-selected="false" aria-controls="app-main">
+        <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="20" x2="18" y2="10"/>
+          <line x1="12" y1="20" x2="12" y2="4"/>
+          <line x1="6" y1="20" x2="6" y2="14"/>
+        </svg>
+        <span class="tab-label">통계·PRO</span>
+      </button>
+    </nav>
+
+    <main id="app-main" class="app-main" role="tabpanel" tabindex="0"></main>
+
+    <footer class="app-footer" aria-label="앱 안내 및 약관">
+      <p class="disclaimer-text">
+        본 앱은 국민체육진흥공단 및 민간 자격 협회와 무관한 독립 수험 학습 도구이며, 수록 문항과 모범답변은 공개 출제 범위를 바탕으로 자체 제작한 학습 자료입니다 (공식 공고: 체육지도자 연수원 sqms.kspo.or.kr 확인)
+      </p>
+      <div class="legal-link-row">
+        <button type="button" class="link-btn" data-open-legal="privacy">개인정보 처리방침</button>
+        <span aria-hidden="true">·</span>
+        <button type="button" class="link-btn" data-open-legal="terms">이용약관</button>
+      </div>
+    </footer>
+
+    <aside id="app-ad-banner" class="ad-banner" aria-label="수험 제휴 배너">
+      <div class="ad-banner__meta">
+        <span class="ad-badge">AD</span>
+        <span class="ad-copy">생체 2급 실기·필라테스 지도자 합격 대비 — 광고 제거는 PRO에서</span>
+      </div>
+      <button type="button" id="btn-banner-pro" class="btn btn--sm btn--soft">광고 제거</button>
+    </aside>
+  </div>
+
+  <div id="pro-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="pro-modal-title" hidden>
+    <div id="pro-modal-body" class="modal-panel"></div>
+  </div>
+
+  <div id="legal-modal" class="modal-backdrop modal-backdrop--top" role="dialog" aria-modal="true" aria-labelledby="legal-modal-title" hidden>
+    <div id="legal-modal-body" class="modal-panel"></div>
+  </div>
+
+  <div id="guide-modal" class="modal-backdrop modal-backdrop--top" role="dialog" aria-modal="true" aria-labelledby="guide-modal-title" hidden>
+    <div id="guide-modal-body" class="modal-panel"></div>
+  </div>
+
+  <div id="app-toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <div id="sr-live-region" class="sr-only" aria-live="polite"></div>
+
+  <script type="module" src="./src/app.mjs"></script>
+  <script type="module" src="./beta-bar.mjs"></script>
+</body>
+</html>

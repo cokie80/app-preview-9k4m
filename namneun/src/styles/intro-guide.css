@@ -1,0 +1,244 @@
+/* 브랜드 시작 화면(Splash Intro) · 사용법 매뉴얼 · 간편 접기(Easy Fold) UI */
+.brand-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: radial-gradient(circle at 50% 25%, #163254 0%, #0B192C 72%);
+  color: #F8FAFC;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 18px;
+  transition: opacity 0.32s ease, visibility 0.32s ease;
+}
+.brand-splash.is-leaving {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.brand-splash[hidden] { display: none; }
+
+.splash-card {
+  width: 100%;
+  max-width: 390px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+.splash-logo-ring {
+  width: 88px;
+  height: 88px;
+  border-radius: 24px;
+  padding: 4px;
+  background: linear-gradient(135deg, #34D399 0%, #0D9488 100%);
+  box-shadow: 0 14px 34px rgba(16, 185, 129, 0.32);
+}
+.splash-logo-img {
+  width: 100%;
+  height: 100%;
+  border-radius: 20px;
+  object-fit: cover;
+  display: block;
+  background: #0B192C;
+}
+.splash-badge {
+  display: inline-block;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.16);
+  border: 1px solid rgba(52, 211, 153, 0.45);
+  color: #6EE7B7;
+  font-size: 12px;
+  font-weight: 700;
+}
+.splash-title {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  color: #FFFFFF;
+}
+.splash-desc {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: #CBD5E1;
+  word-break: keep-all;
+}
+.splash-steps {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: left;
+}
+.splash-step-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 13px;
+  color: #E2E8F0;
+  font-weight: 600;
+}
+.splash-step-num {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #10B981;
+  color: #052E2B;
+  font-size: 12px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.splash-progress {
+  width: 140px;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+}
+.splash-progress-bar {
+  height: 100%;
+  width: 100%;
+  background: #34D399;
+  transform-origin: left center;
+  animation: splashLoad 0.85s ease-out forwards;
+}
+@keyframes splashLoad {
+  from { transform: scaleX(0.08); }
+  to { transform: scaleX(1); }
+}
+.splash-actions {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 2px;
+}
+.btn-splash-start {
+  width: 100%;
+  min-height: 50px;
+  border-radius: 12px;
+  border: 0;
+  background: linear-gradient(135deg, #10B981 0%, #0D9488 100%);
+  color: #FFFFFF;
+  font: inherit;
+  font-size: 15.5px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(16, 185, 129, 0.28);
+}
+.btn-splash-guide {
+  width: 100%;
+  min-height: 42px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.06);
+  color: #E2E8F0;
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* 헤더 사용법 버튼 */
+.header-right-group { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.btn-header-guide {
+  min-height: 38px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(52, 211, 153, 0.45);
+  background: rgba(16, 185, 129, 0.14);
+  color: #6EE7B7;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+/* 간편 안내 바 & 접기/펼치기(Progressive Disclosure) */
+.quick-howto-strip {
+  padding: 10px 13px;
+  border-radius: var(--radius-md);
+  background: #F0FDFA;
+  border: 1px solid #CCFBF1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12.5px;
+  color: #0F766E;
+  font-weight: 600;
+}
+.easy-fold {
+  margin-top: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+  overflow: hidden;
+}
+.easy-fold > summary {
+  list-style: none;
+  min-height: 44px;
+  padding: 10px 13px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+.easy-fold > summary::-webkit-details-marker { display: none; }
+.easy-fold > summary::after { content: '펼치기 ▾'; font-size: 12px; color: var(--brand-primary); flex-shrink: 0; }
+.easy-fold[open] > summary { border-bottom: 1px solid var(--border); background: var(--bg-surface); }
+.easy-fold[open] > summary::after { content: '접기 ▴'; }
+.easy-fold-body { padding: 12px; background: var(--bg-surface); }
+
+.card-detail-fold {
+  margin-top: 10px;
+  border-top: 1px dashed var(--border);
+  padding-top: 8px;
+}
+.card-detail-fold > summary {
+  list-style: none;
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+.card-detail-fold > summary::-webkit-details-marker { display: none; }
+.card-detail-fold > summary::after { content: '상세 보기 ▾'; font-size: 11.5px; color: var(--brand-primary); }
+.card-detail-fold[open] > summary::after { content: '접기 ▴'; }
+
+/* 사용법 매뉴얼 모달 카드 */
+.guide-step-list { display: flex; flex-direction: column; gap: 10px; }
+.guide-step-card {
+  padding: 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+}
+.guide-step-head { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+.guide-step-badge {
+  padding: 2px 8px; border-radius: 999px; background: var(--navy-900); color: #34D399;
+  font-size: 11px; font-weight: 800;
+}
+.guide-step-card strong { font-size: 14px; color: var(--text-primary); }
+.guide-step-card p { margin: 4px 0 0; font-size: 12.8px; line-height: 1.55; color: var(--text-secondary); word-break: keep-all; }

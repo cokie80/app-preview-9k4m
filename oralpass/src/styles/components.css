@@ -1,0 +1,231 @@
+/* Core Cards, Buttons (>= 44px touch targets), Chips & Circular Timer Cockpit */
+.card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+  box-shadow: var(--shadow-sm);
+  min-width: 0;
+  max-width: 100%;
+}
+
+.card--highlight {
+  border-color: #BFDBFE;
+  background-color: var(--brand-soft);
+}
+
+.cockpit-card {
+  border-top: 3px solid var(--brand-primary);
+}
+
+.cockpit-stage {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-3);
+}
+
+.section-title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+}
+
+.section-desc {
+  margin: 4px 0 0;
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  padding: 10px 14px;
+  font-size: 0.875rem;
+  font-weight: 700;
+  flex-shrink: 0;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn:hover:not(:disabled) { background-color: var(--bg-subtle); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn--primary { background-color: var(--brand-primary); border-color: var(--brand-primary); color: #FFFFFF; }
+.btn--primary:hover:not(:disabled) { background-color: var(--brand-hover); border-color: var(--brand-hover); }
+.btn--pass { background-color: var(--pass); border-color: var(--pass); color: #FFFFFF; }
+.btn--danger { background-color: var(--timer-alert); border-color: var(--timer-alert); color: #FFFFFF; }
+.btn--soft { background-color: var(--brand-soft); border-color: #BFDBFE; color: var(--brand-primary); }
+.btn--sm { min-height: 44px; padding: 8px 12px; font-size: 0.8125rem; }
+.btn--block { width: 100%; flex-shrink: 1; }
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.chip {
+  min-height: 40px;
+  border: 1px solid var(--border);
+  background-color: var(--bg-surface);
+  color: var(--text-secondary);
+  border-radius: var(--radius-full);
+  padding: 7px 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.chip[aria-pressed="true"] {
+  background-color: var(--brand-primary);
+  border-color: var(--brand-primary);
+  color: #FFFFFF;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.badge--brand { background: var(--brand-soft); color: var(--brand-primary); }
+.badge--pass { background: var(--pass-soft); color: var(--pass); }
+.badge--warn { background: var(--warn-soft); color: var(--warn); }
+.badge--alert { background: var(--timer-soft); color: var(--timer-alert); }
+.badge--muted { background: var(--bg-canvas); color: var(--text-muted); }
+
+/* SVG Circular Countdown Ring Timer */
+.timer-ring-wrap {
+  position: relative;
+  width: 112px;
+  height: 112px;
+  flex-shrink: 0;
+  margin: 0 auto;
+}
+
+.timer-ring-svg { display: block; }
+.timer-ring-bg { stroke: #E2E8F0; }
+.timer-ring-progress { transition: stroke-dashoffset 0.9s linear, stroke 0.2s ease; }
+
+.timer-ring-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.timer-ring-seconds {
+  font-size: 1.55rem;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--text-primary);
+}
+
+.timer-ring-state {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.timer-ring-wrap--urgent .timer-ring-bg { stroke: var(--timer-soft); }
+.timer-ring-wrap--urgent .timer-ring-seconds,
+.timer-ring-wrap--urgent .timer-ring-state { color: var(--timer-alert); }
+
+.question-box {
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+  min-width: 0;
+  max-width: 100%;
+}
+
+.question-text {
+  margin: 0;
+  font-size: 1.04rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.5;
+  overflow-wrap: break-word;
+}
+
+.keyword-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+.kw-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 9px 11px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background-color: var(--bg-surface);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.kw-item input {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  accent-color: var(--brand-primary);
+}
+
+/* PRO Conversion & Locked Keyword Teaser */
+.plan-card--featured {
+  border: 2px solid var(--brand-primary);
+  background: linear-gradient(180deg, #F8FAFF 0%, #FFFFFF 100%);
+  box-shadow: 0 6px 18px rgba(29, 78, 216, 0.1);
+}
+.plan-save-pill {
+  display: inline-flex; align-items: center; padding: 3px 10px; border-radius: var(--radius-full);
+  background: #FEF3C7; border: 1px solid #FDE68A; color: #92400E; font-size: 0.73rem; font-weight: 800;
+}
+.plan-value-highlight {
+  margin-top: 6px; padding: 7px 10px; border-radius: var(--radius-sm);
+  background: var(--pass-soft); color: var(--pass); font-size: 0.78rem; font-weight: 700;
+}
+.pro-compare-wrap { border: 1px solid var(--border); border-radius: var(--radius-md); overflow: hidden; }
+.pro-compare-table { width: 100%; border-collapse: collapse; font-size: 0.79rem; }
+.pro-compare-table th, .pro-compare-table td { padding: 7px 8px; border-bottom: 1px solid var(--border); text-align: left; word-break: keep-all; }
+.pro-compare-table tr:last-child td { border-bottom: 0; }
+.pro-compare-table th { background: var(--bg-subtle); font-size: 0.74rem; color: var(--text-muted); font-weight: 700; }
+.pro-compare-table .is-pro-col { background: var(--brand-soft); color: var(--brand-primary); }
+.locked-teaser-box {
+  margin-top: 8px; padding: 7px 10px; border-radius: var(--radius-sm);
+  background: var(--bg-subtle); border: 1px dashed #CBD5E1;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+}
+.locked-teaser-mask { font-size: 0.77rem; color: var(--text-secondary); font-weight: 600; }
+.result-upsell-box {
+  margin-bottom: 12px; padding: 12px 14px; border-radius: var(--radius-md);
+  border: 1.5px solid #A7F3D0; background: #ECFDF5;
+}

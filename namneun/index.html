@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0B192C" />
+  <meta name="description" content="배달의민족·쿠팡이츠·요기요·땡겨요 수수료·포장실비·손익분기점·의제매입세액을 반영해 목표 순수익 판매가를 역산하는 사장님 POS 장부 앱" />
+  <title>남는배달 - 배달 4사 마진 역산 · 손익분기·세무 장부</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./assets/icon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/icon-192.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="./assets/icon-512.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png" />
+  <link rel="stylesheet" href="./src/styles/tokens.css" />
+  <link rel="stylesheet" href="./src/styles/app.css" />
+  <link rel="stylesheet" href="./src/styles/components.css" />
+  <link rel="stylesheet" href="./src/styles/intro-guide.css" />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="stylesheet" href="./beta-bar.css" />
+</head>
+<body>
+  <div id="brand-splash" class="brand-splash" role="region" aria-label="남는배달 시작 화면">
+    <div class="splash-card">
+      <div class="splash-logo-ring">
+        <img src="./assets/icon-512.png" onerror="this.src='./assets/icon-192.png'" alt="남는배달 로고" class="splash-logo-img" />
+      </div>
+      <span class="splash-badge">사장님 전용 배달 마진·세무 장부</span>
+      <h2 class="splash-title">남는배달</h2>
+      <p class="splash-desc">배달앱 4사 수수료와 배달비를 다 빼고도<br />내 통장에 진짜 남는 판매가를 3초 만에 찾으세요</p>
+
+      <div id="splash-return-progress" class="splash-progress" aria-hidden="true" hidden>
+        <div class="splash-progress-bar"></div>
+      </div>
+
+      <div id="splash-first-visit-box" style="width:100%; display:flex; flex-direction:column; gap:12px;">
+        <div class="splash-steps">
+          <div class="splash-step-row"><span class="splash-step-num">1</span><span>매장가 · 식재료 원가 · 포장비 3칸 입력</span></div>
+          <div class="splash-step-row"><span class="splash-step-num">2</span><span>배민 · 쿠팡 · 요기요 · 땡겨요 권장가 즉시 비교</span></div>
+          <div class="splash-step-row"><span class="splash-step-num">3</span><span>우리 가게 하루 본전 주문 수 · 부가세 절세 확인</span></div>
+        </div>
+        <div class="splash-actions">
+          <button type="button" id="btn-splash-start" class="btn-splash-start">바로 시작하기</button>
+          <button type="button" id="btn-splash-guide" class="btn-splash-guide">30초 쉬운 사용법 먼저 보기</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="app-shell">
+    <div id="beta-kakaotalk-tip"></div>
+    <div id="beta-test-ribbon" class="beta-ribbon" role="region" aria-label="지인 테스트 컨트롤 바"></div>
+    <header class="app-header">
+      <div class="header-inner">
+        <div class="brand-lockup">
+          <img src="./assets/icon-192.png" onerror="this.src='./assets/icon.svg'" alt="" width="34" height="34" class="brand-logo" />
+          <div>
+            <div class="brand-title-row">
+              <h1 class="brand-name">남는배달</h1>
+              <span class="brand-badge">사장님 마진 장부</span>
+            </div>
+            <p class="brand-tagline">배달 4사 남는 가격 3초 계산기</p>
+          </div>
+        </div>
+        <div class="header-right-group">
+          <nav class="tab-nav-desktop" role="tablist" aria-label="주요 메뉴">
+            <button type="button" role="tab" id="d-tab-calculator" aria-selected="true" aria-controls="tab-panel-host" class="tab-btn is-active" data-tab-target="calculator">가격 역산·비교</button>
+            <button type="button" role="tab" id="d-tab-menus" aria-selected="false" aria-controls="tab-panel-host" class="tab-btn" data-tab-target="menus">내 메뉴판</button>
+            <button type="button" role="tab" id="d-tab-beptax" aria-selected="false" aria-controls="tab-panel-host" class="tab-btn" data-tab-target="beptax">손익분기·세무</button>
+            <button type="button" role="tab" id="d-tab-settings" aria-selected="false" aria-controls="tab-panel-host" class="tab-btn" data-tab-target="settings">요금제 설정</button>
+            <button type="button" role="tab" id="d-tab-pro" aria-selected="false" aria-controls="tab-panel-host" class="tab-btn" data-tab-target="pro">PRO·혜택</button>
+          </nav>
+          <button type="button" class="btn-header-guide" data-action="open-guide" aria-label="사용 설명서 열기">? 사용법</button>
+        </div>
+      </div>
+    </header>
+
+    <main id="tab-panel-host" class="app-main" role="tabpanel" tabindex="-1"></main>
+
+    <footer class="app-legal-footer" aria-label="법적 고지 및 기준 안내">
+      <div class="legal-footer-inner">
+        <p class="legal-footer-line"><strong>비공식 독립 계산기 고지:</strong> 본 앱은 배달의민족·쿠팡이츠·요기요·땡겨요와 제휴·관련이 없는 독립 계산 도구입니다.</p>
+        <p class="legal-footer-line"><strong>면책 안내:</strong> 세금·수수료 계산은 참고용 추정치이며 실제 신고·가격 책정 전 각 플랫폼 정산서와 담당 세무사를 통해 확인하시기 바랍니다.</p>
+        <p class="legal-footer-line muted">기준 및 출처 (2025.03 기준): 배달 4사 상생요금제(2025년 상생협의체 시행 공지 기준) · 음식점 의제매입세액공제 9/109 특례(조세특례제한법·국세청 공시 기준) · 영세·중소 카드 우대수수료율(금융위원회·여신금융협회 고시 기준) · 외식 업종별 평균 식재료비 비율(농림축산식품부·한국농촌경제연구원 외식업체 경영실태조사 참고)</p>
+        <div class="legal-footer-links">
+          <button type="button" class="legal-link-btn" data-action="open-privacy-policy">개인정보 처리방침</button>
+          <button type="button" class="legal-link-btn" data-action="open-terms-of-service">서비스 이용약관</button>
+        </div>
+      </div>
+    </footer>
+
+    <nav class="tab-nav-mobile" role="tablist" aria-label="모바일 하단 메뉴">
+      <button type="button" role="tab" id="m-tab-calculator" aria-selected="true" aria-controls="tab-panel-host" class="mob-tab-btn is-active" data-tab-target="calculator">
+        <span class="mob-tab-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="10" y2="10"/><line x1="14" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="10" y2="14"/><line x1="14" y1="14" x2="16" y2="14"/><line x1="8" y1="18" x2="16" y2="18"/></svg>
+        </span>
+        <span>가격 역산</span>
+      </button>
+      <button type="button" role="tab" id="m-tab-menus" aria-selected="false" aria-controls="tab-panel-host" class="mob-tab-btn" data-tab-target="menus">
+        <span class="mob-tab-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><line x1="9" y1="8" x2="16" y2="8"/><line x1="9" y1="12" x2="14" y2="12"/></svg>
+        </span>
+        <span>내 메뉴판</span>
+      </button>
+      <button type="button" role="tab" id="m-tab-beptax" aria-selected="false" aria-controls="tab-panel-host" class="mob-tab-btn" data-tab-target="beptax">
+        <span class="mob-tab-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 4 3 5-6"/></svg>
+        </span>
+        <span>손익·세무</span>
+      </button>
+      <button type="button" role="tab" id="m-tab-settings" aria-selected="false" aria-controls="tab-panel-host" class="mob-tab-btn" data-tab-target="settings">
+        <span class="mob-tab-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+        </span>
+        <span>요금제</span>
+      </button>
+      <button type="button" role="tab" id="m-tab-pro" aria-selected="false" aria-controls="tab-panel-host" class="mob-tab-btn" data-tab-target="pro">
+        <span class="mob-tab-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </span>
+        <span>PRO·혜택</span>
+      </button>
+    </nav>
+  </div>
+
+  <div id="app-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true" hidden>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="modal-title" class="modal-title"></h2>
+        <button type="button" class="modal-close" data-action="close-modal" aria-label="창 닫기">✕</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+      <div id="modal-footer" class="modal-footer"></div>
+    </div>
+  </div>
+
+  <div id="app-toast" class="app-toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./src/app.mjs"></script>
+  <script type="module" src="./beta-bar.mjs"></script>
+</body>
+</html>

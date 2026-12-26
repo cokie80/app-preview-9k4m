@@ -1,0 +1,32 @@
+{
+  "name": "인생구도 - 포즈·구도 가이드 카메라",
+  "short_name": "인생구도",
+  "description": "남에게 부탁해도 3초 만에 인생샷! 실시간 포즈 실루엣·내 사진 윤곽선 변환·수평 초록불 자동 셔터·원본화질 감성 필터 카메라",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "lang": "ko-KR",
+  "icons": [
+    {
+      "src": "./assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./assets/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "scope": "./"
+}

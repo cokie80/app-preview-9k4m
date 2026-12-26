@@ -1,0 +1,173 @@
+/* 전체 앱 쉘: 카메라 모드일 때는 100vw x 100dvh 풀블랙 무스크롤 순정 카메라, 서브페이지일 때만 스크롤 허용 */
+html, body {
+  width: 100%;
+  max-width: 100vw;
+  min-height: 100dvh;
+  margin: 0;
+  padding: 0;
+  background: #000000;
+  color: var(--text-primary);
+  overflow-x: hidden;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.app-shell {
+  width: 100%;
+  max-width: 100vw;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-canvas);
+  overflow-x: hidden;
+}
+
+.app-shell.is-camera-mode {
+  height: 100dvh;
+  max-height: 100dvh;
+  background: #000000;
+  overflow: hidden;
+}
+
+/* 베타 테스트 리본이 주입된 환경에서도 아이폰 순정 블랙 상단바와 한 몸처럼 슬림하게 통합 */
+#beta-test-ribbon {
+  flex-shrink: 0;
+  max-width: 100vw;
+  box-sizing: border-box;
+}
+
+.app-shell.is-camera-mode #beta-test-ribbon {
+  background: #000000 !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+  padding-top: max(4px, env(safe-area-inset-top, 0px)) !important;
+  padding-bottom: 4px !important;
+}
+
+.app-shell.is-camera-mode .ios-top-bar {
+  padding-top: 6px;
+}
+
+.app-shell.is-camera-mode .app-main {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  width: 100%;
+  max-width: 100vw;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  overflow: hidden;
+}
+
+/* 서브 페이지(도감·윤곽선·스튜디오·PRO) 헤더 & 메인 */
+.subpage-header {
+  position: sticky;
+  top: 0;
+  z-index: 45;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: calc(8px + env(safe-area-inset-top, 0px)) 12px 8px;
+  background: rgba(9, 13, 22, 0.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.subpage-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #FACC15;
+  border: 1px solid rgba(250, 204, 21, 0.35);
+  border-radius: 999px;
+  padding: 6px 11px 6px 7px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.subpage-tabs {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  overflow-x: auto;
+  min-width: 0;
+  scrollbar-width: none;
+}
+
+.subpage-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.subpage-tab-btn {
+  background: transparent;
+  color: var(--text-muted);
+  border: none;
+  border-radius: 999px;
+  padding: 6px 10px;
+  font-size: 0.77rem;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.subpage-tab-btn.is-active {
+  background: rgba(255, 255, 255, 0.12);
+  color: #FFFFFF;
+}
+
+.subpage-help-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.78rem;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.app-shell:not(.is-camera-mode) .app-main {
+  flex: 1;
+  width: 100%;
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 16px 14px 32px;
+  min-width: 0;
+}
+
+.app-legal-footer {
+  padding: 14px 16px calc(18px + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid var(--border-subtle);
+  background: rgba(17, 24, 39, 0.6);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.legal-footer-inner {
+  max-width: 840px;
+  margin: 0 auto;
+}
+
+.legal-footer-line {
+  margin: 0 0 6px;
+}
+
+.legal-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.legal-link-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--text-secondary);
+  font-size: 0.74rem;
+  text-decoration: underline;
+}
